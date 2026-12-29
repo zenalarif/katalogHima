@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pengurus — HiPort HIMATRONIKA-AI</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Konfigurasi Tailwind & Custom CSS -->
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-gray-50/50 text-[#1E1E1E] font-sans antialiased min-h-screen flex flex-col selection:bg-[#FFF4EF] selection:text-[#F45D22]">
+
+    <!-- NAVBAR PORTAL PENGURUS -->
+    <header class="bg-white/95 backdrop-blur-xs border-b border-gray-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3.5 gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-full bg-[#FFF4EF] border-2 border-[#F45D22]/25 flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="15" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="3 2" />
+                            <path d="M20 7V11M20 29V33M7 20H11M29 20H33M10.8 10.8L13.6 13.6M26.4 26.4L29.2 29.2M29.2 10.8L26.4 13.6M13.6 26.4L10.8 29.2" stroke="#F45D22" stroke-width="2.2" stroke-linecap="round" />
+                            <circle cx="20" cy="20" r="7.5" fill="#F45D22" />
+                            <circle cx="20" cy="20" r="3" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-extrabold text-[#1E1E1E] tracking-tight leading-none">HiPort</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#FFF4EF] text-[#F45D22] border border-[#F45D22]/30">
+                                Portal Pengurus
+                            </span>
+                            <span id="admin-user-pill" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Pengurus
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F45D22] mt-1 leading-none">
+                            HIMATRONIKA-AI
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="index.html" class="px-4 py-2 rounded-full text-xs font-bold border border-gray-200 hover:border-[#F45D22] text-[#1E1E1E] hover:text-[#F45D22] transition-colors">
+                        Portal User
+                    </a>
+                    <button type="button" id="btn-admin-logout" onclick="handleLogoutAdmin()" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- VIEW 1: LOGIN PENGURUS (TANPA KREDENSIAL HARDCODED) -->
+        <section id="admin-login-view" class="max-w-md mx-auto my-8">
+            <div class="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
+                <div class="px-6 py-5 bg-[#1E1E1E] text-white flex items-center gap-3">
+                    <div class="p-2.5 rounded-xl bg-[#F45D22]">
+                        <i data-lucide="shield-lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base font-extrabold">Login Pengurus Logistik</h1>
+                        <p class="text-xs text-gray-300">Akses terbatas khusus Pengurus HIMATRONIKA-AI</p>
+                    </div>
+                </div>
+
+                <form id="form-admin-login" onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                    <div id="admin-setup-warning" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+                        <p class="font-extrabold flex items-center gap-1.5">
+                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <span>Backend Google Apps Script Belum Terhubung</span>
+                        </p>
+                        <p>Demi keamanan, login pengurus hanya aktif setelah <code>APPS_SCRIPT_URL</code> diisi di <code>js/config.js</code>. Lihat panduan di <code>PANDUAN_GOOGLE_DRIVE_SHEETS.md</code>.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Username Pengurus <span class="text-[#F45D22]">*</span></label>
+                        <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username pengurus" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Password <span class="text-[#F45D22]">*</span></label>
+                        <input type="password" id="login-password" required autocomplete="current-password" placeholder="••••••••" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+
+                    <button type="submit" id="btn-login-submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white shadow-xs transition-colors">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        <span>Masuk Dashboard Pengurus</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VIEW 2: DASHBOARD PENGURUS (HANYA TAMPIL SETELAH TOKEN TERVERIFIKASI) -->
+        <section id="admin-dashboard-view" class="hidden space-y-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <span class="w-[5px] h-7 bg-[#F45D22] rounded-full shrink-0"></span>
+                    <div>
+                        <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1E1E1E] tracking-tight leading-tight">
+                            Dashboard Pengurus Logistik
+                        </h1>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                            Terintegrasi Google Drive &amp; Google Sheets • Verifikasi Before/After, Inventaris &amp; Akun DANA
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="loadAdminDashboard()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-white border border-gray-200 hover:border-[#F45D22] text-[#1E1E1E] hover:text-[#F45D22] self-start sm:self-center">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                    <span>Muat Ulang Data</span>
+                </button>
+            </div>
+
+            <!-- 4 Statistik -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="p-3 rounded-xl bg-[#FFF4EF] text-[#F45D22] shrink-0">
+                        <i data-lucide="boxes" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500">Total Unit Tersedia</p>
+                        <p id="stat-available-units" class="text-xl font-extrabold text-[#1E1E1E]">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="p-3 rounded-xl bg-amber-50 text-amber-600 shrink-0">
+                        <i data-lucide="inbox" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500">Antrean Pengajuan</p>
+                        <p id="stat-pending-count" class="text-xl font-extrabold text-[#1E1E1E]">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="p-3 rounded-xl bg-blue-50 text-blue-600 shrink-0">
+                        <i data-lucide="repeat" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500">Sedang Dipinjam</p>
+                        <p id="stat-active-count" class="text-xl font-extrabold text-[#1E1E1E]">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-2xl p-4 flex items-center gap-3.5">
+                    <div class="p-3 rounded-xl bg-purple-50 text-purple-600 shrink-0">
+                        <i data-lucide="camera" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-gray-500">Verifikasi Kembali</p>
+                        <p id="stat-return-verif" class="text-xl font-extrabold text-purple-700">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Tab -->
+            <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-2xs">
+                <div class="flex overflow-x-auto border-b border-gray-200 bg-gray-50/70 p-2.5 gap-2">
+                    <button type="button" id="admin-tab-antrean" onclick="switchAdminTab('antrean')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap bg-[#F45D22] text-white shadow-2xs transition-all">
+                        <i data-lucide="inbox" class="w-4 h-4"></i>
+                        <span>Antrean Pengajuan</span>
+                        <span id="badge-tab-antrean" class="text-[11px] px-2 py-0.5 rounded-full bg-white text-[#F45D22]">0</span>
+                    </button>
+
+                    <button type="button" id="admin-tab-aktif" onclick="switchAdminTab('aktif')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap text-[#1E1E1E] hover:bg-white transition-all">
+                        <i data-lucide="columns-2" class="w-4 h-4"></i>
+                        <span>Peminjaman Aktif &amp; Verifikasi Pengembalian</span>
+                        <span id="badge-tab-aktif" class="text-[11px] px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">0</span>
+                    </button>
+
+                    <button type="button" id="admin-tab-inventaris" onclick="switchAdminTab('inventaris')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap text-[#1E1E1E] hover:bg-white transition-all">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                        <span>Kelola Inventaris &amp; Akun DANA</span>
+                    </button>
+                </div>
+
+                <!-- TAB A -->
+                <div id="admin-content-antrean" class="p-5 sm:p-6 space-y-4">
+                    <h3 class="text-base font-bold text-[#1E1E1E]">Daftar Permohonan Masuk</h3>
+                    <div id="admin-pending-list" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB B -->
+                <div id="admin-content-aktif" class="hidden p-5 sm:p-6 space-y-5">
+                    <div class="bg-[#FFF4EF] border border-[#F45D22]/20 rounded-xl p-3.5 text-xs text-[#1E1E1E] flex items-center gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 text-[#F45D22] shrink-0"></i>
+                        <span>Periksa kelengkapan fisik dengan membandingkan <strong>Foto Before (Saat Serah Terima)</strong> dan <strong>Foto After (Saat Pengembalian)</strong> secara berdampingan sebelum mengonfirmasi stok kembali.</span>
+                    </div>
+                    <div id="admin-active-list" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB C -->
+                <div id="admin-content-inventaris" class="hidden p-5 sm:p-6 space-y-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <div class="lg:col-span-8 bg-sky-50/70 border border-sky-200 rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-dana-500 text-white">
+                                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-[#1E1E1E]">Pengaturan Akun DANA Himatronika-AI</h3>
+                                    <p class="text-xs text-gray-600">Nomor &amp; nama penerima DANA yang otomatis tampil pada form peminjaman &amp; pembayaran denda.</p>
+                                </div>
+                            </div>
+                            <form onsubmit="handleSaveDanaSettings(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                                <div class="sm:col-span-4">
+                                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Nomor Akun DANA <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="setting-dana-number" required class="w-full px-3.5 py-2 text-sm font-mono bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dana-500">
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Atas Nama Penerima <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="setting-dana-name" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dana-500">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <button type="submit" class="w-full py-2 px-4 rounded-xl text-xs sm:text-sm font-bold bg-dana-500 hover:bg-dana-600 text-white transition-colors">
+                                        Simpan DANA
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="lg:col-span-4 bg-gray-50 border border-gray-200 rounded-2xl p-5 flex flex-col justify-between gap-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#1E1E1E] flex items-center gap-1.5">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4 text-[#F45D22]"></i>
+                                    <span>Reset Data Awal</span>
+                                </h3>
+                                <p class="text-xs text-gray-500 mt-1">Kembalikan katalog 5 barang awal dan kosongkan tabel peminjaman di Google Sheets.</p>
+                            </div>
+                            <button type="button" onclick="openResetModal()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 transition-colors">
+                                Reset ke Data Awal
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 id="form-item-heading" class="text-base font-bold text-[#1E1E1E] flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-[#F45D22]"></i>
+                                <span>Tambah Barang Inventaris Baru</span>
+                            </h3>
+                            <button type="button" id="btn-cancel-edit-item" onclick="resetAdminItemForm()" class="hidden text-xs font-bold text-rose-600 bg-rose-50 px-3 py-1.5 rounded-full border border-rose-200">
+                                Batal Edit
+                            </button>
+                        </div>
+
+                        <form id="form-admin-item" onsubmit="handleSaveAdminItem(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                            <input type="hidden" id="edit-item-id">
+
+                            <div class="md:col-span-3">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Kode Barang <span class="text-[#F45D22]">*</span></label>
+                                <input type="text" id="item-code" required placeholder="INV-006" class="w-full px-3.5 py-2 text-sm font-mono uppercase bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-9">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Nama Barang <span class="text-[#F45D22]">*</span></label>
+                                <input type="text" id="item-name" required placeholder="Contoh: Handy Talky (HT) Baofeng UV-5R" class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-12">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Deskripsi &amp; Kelengkapan Unit <span class="text-[#F45D22]">*</span></label>
+                                <input type="text" id="item-desc" required placeholder="Contoh: Unit HT, baterai lithium, antena standar, charger dock, dan clip sabuk." class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Total Stok (Unit) <span class="text-[#F45D22]">*</span></label>
+                                <input type="number" id="item-stock" min="1" max="200" value="1" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Tarif Sewa / Hari (Rp) <span class="text-[#F45D22]">*</span></label>
+                                <input type="number" id="item-price" min="0" step="1000" value="0" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Tarif Denda / Hari (Rp) <span class="text-[#F45D22]">*</span></label>
+                                <input type="number" id="item-fine" min="0" step="1000" value="10000" required class="w-full px-3.5 py-2 text-sm bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                            </div>
+
+                            <div class="md:col-span-8 space-y-1.5">
+                                <label class="block text-xs font-bold text-[#1E1E1E]">Unggah Foto Barang (Simpan ke Drive / URL Foto)</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <label class="flex items-center justify-center gap-2 px-3.5 py-2 bg-white border border-dashed border-gray-300 hover:border-[#F45D22] rounded-xl cursor-pointer text-xs font-semibold text-gray-700 transition-colors">
+                                        <i data-lucide="image-plus" class="w-4 h-4 text-[#F45D22]"></i>
+                                        <span id="admin-file-label">Pilih File Foto Barang</span>
+                                        <input type="file" id="item-image-file" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden">
+                                    </label>
+                                    <input type="text" id="item-image-url" oninput="handleAdminImageUrlInput()" placeholder="Atau tempel URL foto https://..." class="w-full px-3.5 py-2 text-xs bg-white border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-4 flex items-center gap-3 bg-white p-2.5 rounded-xl border border-gray-200">
+                                <div class="w-24 aspect-[16/10] rounded-lg overflow-hidden bg-gray-100 border border-gray-200 shrink-0">
+                                    <img id="admin-item-preview" src="" alt="Preview Barang" class="w-full h-full object-cover">
+                                </div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-[#1E1E1E]">Preview Foto</p>
+                                    <p class="text-[11px] text-gray-500">Tampil di Katalog</p>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-12 flex justify-end pt-1">
+                                <button type="submit" id="btn-submit-item" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white shadow-xs transition-colors">
+                                    <i data-lucide="save" class="w-4 h-4"></i>
+                                    <span>Simpan ke Katalog</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="overflow-x-auto border border-gray-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-50 border-b border-gray-200 text-xs font-bold text-gray-600 uppercase tracking-wider">
+                                    <th class="py-3.5 px-4">Barang Inventaris</th>
+                                    <th class="py-3.5 px-4">Tarif Sewa / Hari</th>
+                                    <th class="py-3.5 px-4">Denda / Hari</th>
+                                    <th class="py-3.5 px-4 text-center">Stok Tersedia</th>
+                                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-items-tbody" class="divide-y divide-gray-200 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL UNGGAH FOTO BEFORE (ADMIN SERAH TERIMA) -->
+    <div id="modal-foto-before" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 bg-[#FFF4EF] border-b border-[#F45D22]/20 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-[#1E1E1E] flex items-center gap-2">
+                    <i data-lucide="camera" class="w-5 h-5 text-[#F45D22]"></i>
+                    <span>Serah Terima: Foto Before</span>
+                </h3>
+                <button type="button" onclick="closeFotoBeforeModal()" class="text-gray-400 hover:text-[#1E1E1E] p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleAdminSubmitFotoBefore(event)" class="p-5 space-y-4">
+                <input type="hidden" id="before-booking-code">
+                <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs space-y-1">
+                    <p class="text-gray-500">Kode Booking: <strong id="before-code-label" class="font-mono text-[#1E1E1E]">-</strong></p>
+                    <p class="text-gray-500">Barang: <strong id="before-item-label" class="text-[#1E1E1E]">-</strong></p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-[#1E1E1E]">Foto Kondisi Awal Saat Serah Terima (Before) <span class="text-[#F45D22]">*</span></label>
+                    <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-[#F45D22]/40 hover:border-[#F45D22] rounded-xl bg-[#FFF4EF]/40 cursor-pointer text-center transition-colors">
+                        <i data-lucide="camera" class="w-7 h-7 text-[#F45D22] mb-1"></i>
+                        <span class="text-xs font-bold text-[#1E1E1E]">Pilih / Ambil Foto Kondisi Awal (Before)</span>
+                        <input type="file" id="input-foto-before" accept="image/*" onchange="handlePreviewFotoBefore(event)" class="hidden">
+                    </label>
+                    <div id="preview-before-box" class="hidden rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                        <img id="img-preview-before" src="" alt="Preview Foto Before" class="w-full max-h-52 object-contain mx-auto">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Catatan Kondisi Awal (Opsional)</label>
+                    <input type="text" id="before-note-input" placeholder="Contoh: Semua unit menyala normal, kelengkapan lengkap." class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFotoBeforeModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Simpan Foto Before</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PERBANDINGAN BEFORE VS AFTER -->
+    <div id="modal-compare-ba" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-4xl overflow-hidden my-auto">
+            <div class="px-6 py-4 bg-[#1E1E1E] text-white flex items-center justify-between">
+                <div>
+                    <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+                        <i data-lucide="columns-2" class="w-5 h-5 text-[#F45D22]"></i>
+                        <span>Verifikasi Pengembalian: Foto Before vs Foto After</span>
+                    </h3>
+                    <p id="compare-subtitle" class="text-xs text-gray-300 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeCompareModal()" class="p-1.5 text-gray-400 hover:text-white rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="compare-booking-code">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="border border-[#F45D22]/30 bg-[#FFF4EF]/40 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-[#F45D22] text-white px-3 py-1 rounded-full">
+                                1. Foto Before (Awal)
+                            </span>
+                            <span class="text-[11px] text-gray-500">Saat Serah Terima</span>
+                        </div>
+                        <div class="aspect-[4/3] w-full bg-white rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
+                            <img id="compare-img-before" src="" alt="Foto Before" class="w-full h-full object-contain">
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-gray-200 text-xs">
+                            <span class="font-bold text-gray-500 block">Catatan Awal:</span>
+                            <p id="compare-note-before" class="text-[#1E1E1E] mt-0.5">-</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-purple-200 bg-purple-50/40 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-600 text-white px-3 py-1 rounded-full">
+                                2. Foto After (Akhir)
+                            </span>
+                            <span class="text-[11px] text-gray-500">Saat Pengembalian</span>
+                        </div>
+                        <div class="aspect-[4/3] w-full bg-white rounded-xl overflow-hidden border border-gray-200 flex items-center justify-center">
+                            <img id="compare-img-after" src="" alt="Foto After" class="w-full h-full object-contain">
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-purple-100 text-xs">
+                            <span class="font-bold text-gray-500 block">Catatan Kondisi User:</span>
+                            <p id="compare-note-after" class="text-[#1E1E1E] mt-0.5">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="compare-fine-box" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="text-xs text-rose-900">
+                        <p class="font-extrabold text-sm">Denda Keterlambatan: <span id="compare-fine-amount">Rp 0</span></p>
+                        <p>Periksa lampiran bukti transfer denda ke akun DANA Himpunan.</p>
+                    </div>
+                    <button type="button" id="btn-compare-view-fine" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-white border border-rose-300 text-rose-700 hover:bg-rose-100 shrink-0">
+                        <i data-lucide="receipt" class="w-4 h-4"></i>
+                        <span>Lihat Bukti Bayar Denda DANA</span>
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Catatan Verifikasi Pengurus (Wajib diisi jika menandai kerusakan/masalah)</label>
+                    <input type="text" id="compare-admin-note" placeholder="Contoh: Barang lengkap dan mulus sesuai Foto Before. / Antena HT patah 1 unit." class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-end gap-2.5 pt-3 border-t border-gray-200">
+                    <button type="button" onclick="closeCompareModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Tutup</button>
+                    <button type="button" onclick="handleAdminMarkIssue()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">
+                        <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+                        <span>Tandai Kerusakan / Masalah</span>
+                    </button>
+                    <button type="button" onclick="handleAdminConfirmReturn()" class="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Konfirmasi Selesai &amp; Kembalikan Stok</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL LIGHTBOX PREVIEW DOKUMEN / FOTO -->
+    <div id="modal-doc-viewer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                <h3 id="viewer-title" class="text-sm font-extrabold text-[#1E1E1E] truncate pr-4">Preview Lampiran</h3>
+                <button type="button" onclick="closeDocViewer()" class="p-1.5 text-gray-400 hover:text-[#1E1E1E] rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="viewer-body" class="p-5 overflow-y-auto flex items-center justify-center bg-gray-100 min-h-[260px]"></div>
+            <div class="px-5 py-3 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
+                <a id="viewer-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#FFF4EF] text-[#F45D22] hover:bg-[#F45D22] hover:text-white transition-colors">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka di Google Drive</span>
+                </a>
+                <button type="button" onclick="closeDocViewer()" class="ml-auto px-5 py-2 rounded-full text-xs font-bold bg-[#1E1E1E] text-white">Tutup Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TOLAK PENGAJUAN -->
+    <div id="modal-tolak" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 bg-rose-50 border-b border-rose-100 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-rose-900">Tolak Pengajuan Peminjaman</h3>
+                <button type="button" onclick="closeTolakModal()" class="text-rose-400 hover:text-rose-700 p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleConfirmTolak(event)" class="p-5 space-y-4">
+                <input type="hidden" id="tolak-booking-code">
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Alasan Penolakan <span class="text-rose-500">*</span></label>
+                    <textarea id="tolak-alasan" rows="3" required placeholder="Contoh: Surat permohonan belum ditandatangani Ketua UKM atau nominal bukti DANA tidak sesuai." class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeTolakModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-700 text-white">Tolak Pengajuan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESET DATA -->
+    <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-sm p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-[#FFF4EF] text-[#F45D22] flex items-center justify-center mx-auto">
+                <i data-lucide="rotate-ccw" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="text-base font-extrabold text-[#1E1E1E]">Reset Data Awal?</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Katalog 5 barang awal dan daftar peminjaman di Google Sheets akan dikembalikan ke kondisi awal.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2.5 pt-1">
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 rounded-full text-xs sm:text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200">Batal</button>
+                <button type="button" onclick="confirmResetData()" class="flex-1 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#F45D22] hover:bg-[#DF4C14]">Ya, Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-8 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

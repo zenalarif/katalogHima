@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HiPort HIMATRONIKA-AI — Portal Logistik &amp; Inventaris</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Konfigurasi Tailwind & Custom CSS -->
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-white text-[#1E1E1E] font-sans antialiased min-h-screen flex flex-col selection:bg-[#FFF4EF] selection:text-[#F45D22]">
+
+    <!-- NAVBAR PORTAL USER (TANPA MENU ADMIN) -->
+    <header class="bg-white/95 backdrop-blur-xs border-b border-gray-100 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-3">
+                <div class="flex items-center justify-between">
+                    <button type="button" onclick="navigateToPortal('katalog')" class="flex items-center gap-3 text-left group focus:outline-none">
+                        <div class="w-11 h-11 rounded-full bg-[#FFF4EF] border-2 border-[#F45D22]/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                            <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="20" cy="20" r="15" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="3 2" />
+                                <path d="M20 7V11M20 29V33M7 20H11M29 20H33M10.8 10.8L13.6 13.6M26.4 26.4L29.2 29.2M29.2 10.8L26.4 13.6M13.6 26.4L10.8 29.2" stroke="#F45D22" stroke-width="2.2" stroke-linecap="round" />
+                                <circle cx="20" cy="20" r="7.5" fill="#F45D22" />
+                                <circle cx="20" cy="20" r="3" fill="#FFFFFF" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl font-extrabold text-[#1E1E1E] tracking-tight leading-none">HiPort</span>
+                            </div>
+                            <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#F45D22] mt-1 leading-none">
+                                HIMATRONIKA-AI
+                            </p>
+                        </div>
+                    </button>
+                </div>
+
+                <nav class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <button type="button" id="nav-btn-katalog" onclick="navigateToPortal('katalog')" class="rounded-full bg-[#F45D22] text-white font-semibold text-xs sm:text-sm px-5 py-2 shadow-xs transition-all">
+                        Katalog Barang
+                    </button>
+
+                    <button type="button" id="nav-btn-lacak" onclick="navigateToPortal('lacak')" class="rounded-full text-[#1E1E1E] hover:text-[#F45D22] hover:bg-[#FFF4EF] font-semibold text-xs sm:text-sm px-5 py-2 transition-all">
+                        Lacak &amp; Pengembalian
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+        <!-- SECTION 1: KATALOG BARANG -->
+        <section id="section-katalog" class="space-y-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <span class="w-[5px] h-7 bg-[#F45D22] rounded-full shrink-0"></span>
+                    <div>
+                        <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1E1E1E] tracking-tight leading-tight">
+                            Katalog Inventaris
+                        </h1>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                            Portal Logistik &amp; Peminjaman Barang Resmi <span class="font-semibold text-[#F45D22]">HIMATRONIKA-AI</span>
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="navigateToPortal('lacak')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F45D22] hover:text-[#DF4C14] self-start sm:self-center group">
+                    <span>Cek Kode Booking</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Banner Info & Akun DANA -->
+            <div class="rounded-2xl bg-gradient-to-r from-[#F45D22] to-[#FF8C42] p-5 sm:p-6 text-white shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="space-y-1.5 max-w-2xl">
+                    <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Inventaris Terintegrasi • Tanpa Login User
+                    </span>
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">Ajukan Peminjaman Barang Himpunan Secara Real-Time</h2>
+                    <p class="text-xs sm:text-sm text-orange-50 leading-relaxed">
+                        Pilih barang yang tersedia, unggah <strong>Surat Permohonan Peminjaman</strong> &amp; bukti pembayaran DANA (jika berbayar), lalu simpan <strong>Kode Booking Acak</strong> untuk memantau status hingga pengembalian.
+                    </p>
+                </div>
+
+                <div class="bg-white/15 backdrop-blur-xs border border-white/25 rounded-2xl p-4 shrink-0 min-w-[250px] space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-orange-100 flex items-center gap-1.5">
+                            <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Akun DANA Himpunan
+                        </span>
+                        <button type="button" onclick="copyDanaNumber()" class="text-[11px] font-bold bg-white text-[#F45D22] hover:bg-orange-50 px-2.5 py-0.5 rounded-full transition-colors">
+                            Salin
+                        </button>
+                    </div>
+                    <p id="banner-dana-number" class="font-mono font-extrabold text-base sm:text-lg tracking-wide text-white">0812-3456-7890</p>
+                    <p id="banner-dana-name" class="text-xs text-orange-100">a.n. Bendahara Logistik Himatronika-AI</p>
+                </div>
+            </div>
+
+            <!-- Bar Pencarian & Toggle -->
+            <div class="bg-white border border-gray-200/90 rounded-2xl p-4 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="relative flex-grow max-w-lg">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-barang" oninput="renderKatalog()" placeholder="Cari nama barang, kelengkapan, atau kode inventaris..." class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22] focus:bg-white transition-all">
+                </div>
+
+                <label class="inline-flex items-center gap-3 cursor-pointer select-none self-start sm:self-center">
+                    <input type="checkbox" id="toggle-available-only" onchange="renderKatalog()" class="sr-only peer">
+                    <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all relative peer-checked:bg-[#F45D22]"></div>
+                    <span class="text-xs sm:text-sm font-semibold text-[#1E1E1E]">Hanya yang Tersedia</span>
+                </label>
+            </div>
+
+            <!-- Grid Katalog -->
+            <div id="katalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Empty State -->
+            <div id="katalog-empty" class="hidden bg-gray-50 border border-gray-200 rounded-2xl p-12 text-center space-y-2">
+                <div class="w-12 h-12 rounded-full bg-[#FFF4EF] text-[#F45D22] flex items-center justify-center mx-auto">
+                    <i data-lucide="search-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-[#1E1E1E]">Barang Tidak Ditemukan</h3>
+                <p class="text-xs sm:text-sm text-gray-500">Coba ubah kata kunci pencarian atau matikan filter "Hanya yang Tersedia".</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: LACAK & PENGEMBALIAN BARANG -->
+        <section id="section-lacak" class="hidden space-y-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <span class="w-[5px] h-7 bg-[#F45D22] rounded-full shrink-0"></span>
+                    <div>
+                        <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1E1E1E] tracking-tight leading-tight">
+                            Lacak &amp; Pengembalian Barang
+                        </h1>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                            Pantau status persetujuan, unggah Foto Before/After, dan selesaikan pengembalian inventaris
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" onclick="navigateToPortal('katalog')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F45D22] hover:text-[#DF4C14] self-start sm:self-center">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>Kembali ke Katalog</span>
+                </button>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-2xl p-5 sm:p-7 shadow-2xs space-y-5">
+                <div class="flex items-start gap-3">
+                    <div class="p-2.5 rounded-xl bg-[#FFF4EF] text-[#F45D22] shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-[#1E1E1E]">Verifikasi Peminjaman Anda</h2>
+                        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+                            Demi menjaga privasi peminjam, masukkan kombinasi <strong>Kode Booking Acak</strong> (contoh: <span class="font-mono text-[#1E1E1E]">HIMA-8K49P</span>) dan <strong>Nomor WhatsApp</strong> yang Anda daftarkan saat pengajuan.
+                        </p>
+                    </div>
+                </div>
+
+                <form onsubmit="handleTrackBooking(event)" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <div class="md:col-span-5">
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1.5">Kode Booking <span class="text-[#F45D22]">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="ticket" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="track-code" required placeholder="Masukkan Kode Booking (HIMA-XXXXX)" class="w-full pl-10 pr-4 py-2.5 text-sm font-mono uppercase bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22] focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1.5">Nomor WhatsApp Terdaftar <span class="text-[#F45D22]">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="phone" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="tel" id="track-wa" required placeholder="Contoh: 081234567890" class="w-full pl-10 pr-4 py-2.5 text-sm bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22] focus:bg-white">
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <button type="submit" class="w-full py-2.5 px-5 rounded-xl text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white shadow-xs flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                            <span>Lacak Peminjaman</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="tracking-result-container">
+                <div class="bg-gray-50/70 border border-dashed border-gray-300 rounded-2xl p-10 text-center space-y-2">
+                    <div class="w-12 h-12 rounded-full bg-[#FFF4EF] text-[#F45D22] flex items-center justify-center mx-auto">
+                        <i data-lucide="qr-code" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-[#1E1E1E]">Masukkan Kode Booking &amp; WhatsApp Anda</h3>
+                    <p class="text-xs sm:text-sm text-gray-500 max-w-md mx-auto">
+                        Status pengajuan, unggah Foto Kondisi Awal (Before), serta pengajuan pengembalian dengan Foto Kondisi Akhir (After) akan muncul di sini setelah terverifikasi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FAB CEK KODE BOOKING -->
+    <button type="button" onclick="navigateToPortal('lacak')" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#F45D22] hover:bg-[#DF4C14] text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-105 group" title="Cek Kode Booking / Lacak Pengembalian">
+        <i data-lucide="ticket" class="w-6 h-6"></i>
+        <span class="hidden sm:block absolute right-16 bg-[#1E1E1E] text-white text-xs font-bold px-3 py-1.5 rounded-full whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md">
+            Cek Kode Booking
+        </span>
+    </button>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-gray-100 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <p class="font-bold text-[#1E1E1E]">HiPort <span class="text-[#F45D22]">HIMATRONIKA-AI</span> — Sistem Peminjaman &amp; Pengembalian Inventaris</p>
+            <p>Katalog Real-Time • Privasi Kode Booking Acak • Dokumentasi Foto Before &amp; After</p>
+        </div>
+    </footer>
+
+    <!-- MODAL PENGAJUAN PEMINJAMAN -->
+    <div id="modal-pinjam" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-2xl overflow-hidden my-auto">
+            <div class="px-6 py-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-1.5 h-6 bg-[#F45D22] rounded-full"></span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-[#1E1E1E]">Form Pengajuan Peminjaman Barang</h3>
+                        <p class="text-xs text-gray-500">HiPort HIMATRONIKA-AI • Lengkapi dokumen &amp; detail jadwal peminjaman</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closePinjamModal()" class="p-1.5 text-gray-400 hover:text-[#1E1E1E] rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="form-pengajuan" onsubmit="handleSubmitPengajuan(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="pinjam-item-id">
+
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl bg-[#FFF4EF]/70 border border-[#F45D22]/25">
+                    <div class="w-full sm:w-32 aspect-[16/10] rounded-xl overflow-hidden bg-white border border-gray-200 shrink-0">
+                        <img id="modal-pinjam-img" src="" alt="Foto Barang" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="modal-pinjam-code" class="text-[11px] font-mono font-bold bg-white border border-gray-200 text-gray-700 px-2 py-0.5 rounded">INV-001</span>
+                            <span id="modal-pinjam-stock" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Tersedia: 5 unit</span>
+                        </div>
+                        <h4 id="modal-pinjam-name" class="text-base font-extrabold text-[#1E1E1E]">Nama Barang</h4>
+                        <p id="modal-pinjam-desc" class="text-xs text-gray-600">Deskripsi kelengkapan</p>
+                        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs pt-0.5">
+                            <span>Tarif Sewa: <strong id="modal-pinjam-price" class="text-[#F45D22]">Rp 15.000 / hari</strong></span>
+                            <span>Denda Telat: <strong id="modal-pinjam-fine" class="text-rose-600">Rp 10.000 / hari</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Nama Lengkap Peminjam <span class="text-[#F45D22]">*</span></label>
+                        <input type="text" id="pinjam-nama" required placeholder="Contoh: Raka Pratama" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Nomor WhatsApp Aktif <span class="text-[#F45D22]">*</span></label>
+                        <input type="tel" id="pinjam-wa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Nama UKM / Organisasi Peminjam <span class="text-[#F45D22]">*</span></label>
+                    <input type="text" id="pinjam-org" required placeholder="Contoh: UKM Robotika / Panitia Seminar Nasional" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Jumlah Unit <span class="text-[#F45D22]">*</span></label>
+                        <input type="number" id="pinjam-qty" min="1" max="1" value="1" oninput="recalculatePinjamSummary()" required class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                        <p id="pinjam-max-note" class="text-[11px] text-gray-500 mt-1">Maksimal: 1 unit</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Tanggal Pinjam <span class="text-[#F45D22]">*</span></label>
+                        <input type="date" id="pinjam-start" onchange="recalculatePinjamSummary()" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Tanggal Kembali <span class="text-[#F45D22]">*</span></label>
+                        <input type="date" id="pinjam-end" onchange="recalculatePinjamSummary()" required class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl">
+                    <span class="text-xs font-semibold text-gray-700 flex items-center gap-1.5">
+                        <i data-lucide="calendar-clock" class="w-4 h-4 text-[#F45D22]"></i>
+                        <span>Lama Waktu Pinjam Otomatis:</span>
+                    </span>
+                    <span id="pinjam-duration-pill" class="text-xs font-extrabold bg-[#1E1E1E] text-white px-3 py-1 rounded-full">1 Hari</span>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-[#1E1E1E]">Upload Surat Permohonan Peminjaman (PDF/JPG/PNG) <span class="text-[#F45D22]">* (Wajib)</span></label>
+                    <label class="flex flex-col items-center justify-center p-4 border-2 border-dashed border-gray-300 hover:border-[#F45D22] rounded-xl bg-gray-50/70 hover:bg-[#FFF4EF]/50 cursor-pointer transition-all text-center">
+                        <i data-lucide="file-up" class="w-6 h-6 text-[#F45D22] mb-1"></i>
+                        <span class="text-xs font-bold text-[#1E1E1E]">Pilih File Surat Permohonan Peminjaman</span>
+                        <span class="text-[11px] text-gray-500 mt-0.5">Gambar otomatis dikompres (max-width 800px) &amp; disimpan ke Google Drive</span>
+                        <input type="file" id="pinjam-surat-file" accept=".pdf,image/*" onchange="handleSuratUpload(event)" class="hidden">
+                    </label>
+                    <div id="surat-preview-box" class="hidden p-3 rounded-xl bg-white border border-gray-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img id="surat-thumb-img" src="" alt="Preview Surat" class="hidden w-12 h-12 rounded-lg object-cover border border-gray-200 shrink-0">
+                            <div id="surat-pdf-badge" class="hidden w-10 h-10 rounded-lg bg-[#FFF4EF] text-[#F45D22] flex items-center justify-center shrink-0">
+                                <i data-lucide="file-text" class="w-5 h-5"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="surat-file-name" class="text-xs font-bold text-[#1E1E1E] truncate">surat.pdf</p>
+                                <p class="text-[11px] text-emerald-600 font-semibold">Surat Permohonan siap dilampirkan</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearSuratFile()" class="text-xs font-bold text-rose-600 hover:underline shrink-0">Hapus</button>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl border border-gray-200 bg-gray-50 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-600">Total Biaya Peminjaman</p>
+                            <p id="pinjam-cost-formula" class="text-[11px] text-gray-500">1 unit × 1 hari × Rp 15.000</p>
+                        </div>
+                        <p id="pinjam-total-cost" class="text-lg font-extrabold text-[#F45D22]">Rp 15.000</p>
+                    </div>
+
+                    <div id="dana-payment-box" class="space-y-3 pt-3 border-t border-gray-200">
+                        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-0.5">
+                                <span class="text-[11px] font-extrabold uppercase tracking-wider text-dana-700 flex items-center gap-1">
+                                    <i data-lucide="wallet" class="w-3.5 h-3.5"></i> Transfer Biaya Sewa ke DANA Himpunan
+                                </span>
+                                <p id="modal-dana-number" class="text-base font-mono font-extrabold text-[#1E1E1E]">0812-3456-7890</p>
+                                <p id="modal-dana-name" class="text-xs text-gray-600">a.n. Bendahara Logistik Himatronika-AI</p>
+                            </div>
+                            <button type="button" onclick="copyDanaNumber()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-dana-500 hover:bg-dana-600 text-white shrink-0 transition-colors">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span>Salin Nomor</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold text-[#1E1E1E]">Upload Bukti Pembayaran DANA <span class="text-[#F45D22]">* (Wajib)</span></label>
+                            <label class="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-dashed border-sky-400 hover:bg-sky-50 rounded-xl cursor-pointer text-xs font-bold text-dana-700 transition-colors">
+                                <i data-lucide="upload" class="w-4 h-4"></i>
+                                <span>Unggah Screenshot Bukti Transfer DANA</span>
+                                <input type="file" id="pinjam-bukti-file" accept="image/*" onchange="handleBuktiAwalUpload(event)" class="hidden">
+                            </label>
+                            <div id="bukti-awal-preview-box" class="hidden flex items-center gap-3 bg-white p-2.5 rounded-xl border border-sky-200">
+                                <img id="bukti-awal-img" src="" alt="Bukti DANA" class="w-14 h-14 rounded-lg object-cover border border-gray-200 shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <p id="bukti-awal-name" class="text-xs font-bold text-[#1E1E1E] truncate">bukti_dana.jpg</p>
+                                    <p class="text-[11px] text-emerald-600 font-semibold">Bukti transfer DANA terlampir</p>
+                                </div>
+                                <button type="button" onclick="clearBuktiAwalFile()" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="free-item-note" class="hidden text-xs text-emerald-700 font-semibold pt-1">
+                        Gratis biaya sewa awal. Denda keterlambatan berlaku jika melewati tanggal kembali.
+                    </p>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-gray-100">
+                    <button type="button" onclick="closePinjamModal()" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white shadow-xs transition-colors">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Pengajuan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL SUKSES BOOKING -->
+    <div id="modal-booking-success" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md p-6 text-center space-y-5">
+            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <div>
+                <h3 class="text-lg font-extrabold text-[#1E1E1E]">Pengajuan Berhasil Dikirim!</h3>
+                <p class="text-xs sm:text-sm text-gray-500 mt-1">Simpan <strong>Kode Booking Acak</strong> di bawah ini untuk melacak persetujuan dan melakukan pengembalian barang.</p>
+            </div>
+
+            <div class="bg-[#FFF4EF] border-2 border-dashed border-[#F45D22] rounded-2xl p-4 space-y-2.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F45D22] block">Kode Booking Anda</span>
+                <div class="flex items-center justify-center gap-2.5">
+                    <span id="success-booking-code" class="text-2xl sm:text-3xl font-mono font-extrabold text-[#1E1E1E] tracking-wider">HIMA-8K49P</span>
+                    <button type="button" onclick="copySuccessBookingCode()" class="p-2.5 rounded-xl bg-[#F45D22] hover:bg-[#DF4C14] text-white transition-colors" title="Salin Kode Booking">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <p class="text-xs text-gray-600">WhatsApp Terdaftar: <strong id="success-booking-wa">081234567890</strong></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" onclick="copySuccessBookingCode()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold border border-gray-300 hover:border-[#F45D22] text-[#1E1E1E]">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-[#F45D22]"></i>
+                    <span>Salin Kode</span>
+                </button>
+                <a id="btn-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Kirim Detail ke WA</span>
+                </a>
+            </div>
+
+            <button type="button" onclick="closeBookingSuccessModal()" class="w-full py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#1E1E1E] hover:bg-black text-white">
+                Selesai &amp; Tutup
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL UNGGAH FOTO BEFORE -->
+    <div id="modal-foto-before" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 bg-[#FFF4EF] border-b border-[#F45D22]/20 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-[#1E1E1E] flex items-center gap-2">
+                    <i data-lucide="camera" class="w-5 h-5 text-[#F45D22]"></i>
+                    <span>Unggah Foto Kondisi Awal (Before)</span>
+                </h3>
+                <button type="button" onclick="closeFotoBeforeModal()" class="text-gray-400 hover:text-[#1E1E1E] p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSubmitFotoBefore(event)" class="p-5 space-y-4">
+                <input type="hidden" id="before-booking-code">
+                <div class="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs space-y-1">
+                    <p class="text-gray-500">Kode Booking: <strong id="before-code-label" class="font-mono text-[#1E1E1E]">-</strong></p>
+                    <p class="text-gray-500">Barang: <strong id="before-item-label" class="text-[#1E1E1E]">-</strong></p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-[#1E1E1E]">Foto Kondisi Awal Saat Serah Terima (Before) <span class="text-[#F45D22]">*</span></label>
+                    <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-[#F45D22]/40 hover:border-[#F45D22] rounded-xl bg-[#FFF4EF]/40 cursor-pointer text-center transition-colors">
+                        <i data-lucide="camera" class="w-7 h-7 text-[#F45D22] mb-1"></i>
+                        <span class="text-xs font-bold text-[#1E1E1E]">Pilih / Ambil Foto Kondisi Awal (Before)</span>
+                        <span class="text-[11px] text-gray-500 mt-0.5">Perlihatkan seluruh unit &amp; kelengkapan sebelum digunakan</span>
+                        <input type="file" id="input-foto-before" accept="image/*" onchange="handlePreviewFotoBefore(event)" class="hidden">
+                    </label>
+                    <div id="preview-before-box" class="hidden rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                        <img id="img-preview-before" src="" alt="Preview Foto Before" class="w-full max-h-52 object-contain mx-auto">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Catatan Kondisi Awal (Opsional)</label>
+                    <input type="text" id="before-note-input" placeholder="Contoh: Semua unit menyala normal, kelengkapan lengkap." class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#F45D22]">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeFotoBeforeModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F45D22] hover:bg-[#DF4C14] text-white">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        <span>Simpan Foto Before</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PENGEMBALIAN & FOTO AFTER -->
+    <div id="modal-return-after" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-lg overflow-hidden my-auto">
+            <div class="px-5 py-4 bg-purple-50 border-b border-purple-100 flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-purple-950 flex items-center gap-2">
+                    <i data-lucide="package-check" class="w-5 h-5 text-purple-600"></i>
+                    <span>Ajukan Pengembalian Barang (Foto After)</span>
+                </h3>
+                <button type="button" onclick="closeReturnAfterModal()" class="text-gray-400 hover:text-[#1E1E1E] p-1 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleSubmitReturnAfter(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+                <input type="hidden" id="return-booking-code">
+
+                <div class="bg-gray-50 p-3.5 rounded-xl border border-gray-200 text-xs space-y-1">
+                    <p class="text-gray-500">Kode Booking: <strong id="return-code-label" class="font-mono text-[#1E1E1E]">-</strong></p>
+                    <p class="text-gray-500">Barang: <strong id="return-item-label" class="text-[#1E1E1E]">-</strong></p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-[#1E1E1E]">Unggah Foto Kondisi Akhir Barang (Foto After) <span class="text-[#F45D22]">* (Wajib)</span></label>
+                    <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-purple-300 hover:border-purple-600 rounded-xl bg-purple-50/40 cursor-pointer text-center transition-colors">
+                        <i data-lucide="camera" class="w-7 h-7 text-purple-600 mb-1"></i>
+                        <span class="text-xs font-bold text-[#1E1E1E]">Pilih / Ambil Foto Kondisi Akhir (After)</span>
+                        <span class="text-[11px] text-gray-500 mt-0.5">Perlihatkan kondisi fisik &amp; kelengkapan saat dikembalikan</span>
+                        <input type="file" id="input-foto-after" accept="image/*" onchange="handlePreviewFotoAfter(event)" class="hidden">
+                    </label>
+                    <div id="preview-after-box" class="hidden rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                        <img id="img-preview-after" src="" alt="Preview Foto After" class="w-full max-h-52 object-contain mx-auto">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1E1E1E] mb-1">Catatan Kondisi &amp; Kelengkapan Barang <span class="text-[#F45D22]">*</span></label>
+                    <textarea id="return-condition-note" rows="2" required placeholder="Contoh: Barang lengkap sesuai awal, berfungsi normal tanpa kerusakan." class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"></textarea>
+                </div>
+
+                <div id="return-fine-box" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-3">
+                    <div class="flex items-start gap-2.5 text-rose-800">
+                        <i data-lucide="alert-triangle" class="w-5 h-5 text-rose-600 shrink-0 mt-0.5"></i>
+                        <div class="text-xs space-y-0.5">
+                            <p class="font-extrabold text-sm">Keterlambatan Pengembalian Terdeteksi!</p>
+                            <p id="return-fine-formula">Terlambat 2 hari × Rp 10.000 = Rp 20.000</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl p-3 border border-rose-200 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-extrabold text-dana-700 uppercase block">Transfer Denda ke DANA Himpunan</span>
+                            <span id="return-dana-number" class="text-sm font-mono font-extrabold text-[#1E1E1E]">0812-3456-7890</span>
+                            <span id="return-dana-name" class="text-xs text-gray-500 block">a.n. Bendahara Logistik Himatronika-AI</span>
+                        </div>
+                        <button type="button" onclick="copyDanaNumber()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-dana-500 hover:bg-dana-600 text-white shrink-0">
+                            Salin DANA
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold text-rose-900">Upload Bukti Transfer Denda DANA <span class="text-rose-600">* (Wajib)</span></label>
+                        <label class="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-dashed border-rose-400 hover:bg-rose-50 rounded-xl cursor-pointer text-xs font-bold text-rose-700">
+                            <i data-lucide="upload" class="w-4 h-4"></i>
+                            <span>Pilih Screenshot Bukti Transfer Denda</span>
+                            <input type="file" id="input-fine-proof" accept="image/*" onchange="handlePreviewFineProof(event)" class="hidden">
+                        </label>
+                        <div id="preview-fine-box" class="hidden flex items-center gap-3 bg-white p-2 rounded-xl border border-rose-200">
+                            <img id="img-preview-fine" src="" alt="Bukti Denda" class="w-12 h-12 rounded-lg object-cover border border-gray-200">
+                            <span class="text-xs font-bold text-emerald-700">Bukti bayar denda DANA terlampir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-gray-100">
+                    <button type="button" onclick="closeReturnAfterModal()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+                    <button type="submit" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-purple-600 hover:bg-purple-700 text-white">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Kirim Pengembalian</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL LIGHTBOX PREVIEW DOKUMEN / FOTO -->
+    <div id="modal-doc-viewer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-gray-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="px-5 py-3.5 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                <h3 id="viewer-title" class="text-sm font-extrabold text-[#1E1E1E] truncate pr-4">Preview Lampiran</h3>
+                <button type="button" onclick="closeDocViewer()" class="p-1.5 text-gray-400 hover:text-[#1E1E1E] rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="viewer-body" class="p-5 overflow-y-auto flex items-center justify-center bg-gray-100 min-h-[260px]"></div>
+            <div class="px-5 py-3 bg-white border-t border-gray-200 flex items-center justify-between gap-2">
+                <a id="viewer-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-[#FFF4EF] text-[#F45D22] hover:bg-[#F45D22] hover:text-white transition-colors">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>Buka di Google Drive</span>
+                </a>
+                <button type="button" onclick="closeDocViewer()" class="ml-auto px-5 py-2 rounded-full text-xs font-bold bg-[#1E1E1E] text-white">Tutup Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="fixed bottom-24 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/user.js"></script>
+</body>
+
+</html>
