@@ -1,0 +1,59 @@
+/* =========================================================
+ * HiPort HIMATRONIKA-AI — Custom Stylesheet
+ * ========================================================= */
+
+:root {
+    --hiport-orange: #F45D22;
+    --hiport-orange-hover: #DF4C14;
+    --hiport-orange-light: #FFF4EF;
+    --hiport-orange-warm: #FF8C42;
+    --hiport-ink: #1E1E1E;
+    --dana-50: #f0f9ff;
+    --dana-100: #e0f2fe;
+    --dana-500: #118eea;
+    --dana-600: #0284c7;
+    --dana-700: #0369a1;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--hiport-ink);
+    background-color: #ffffff;
+}
+
+/* Tailwind v4 utility equivalents for Tailwind v3 CDN compatibility */
+.backdrop-blur-xs {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+}
+
+.shadow-2xs {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.03);
+}
+
+.shadow-xs {
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+/* Subtle custom scrollbar for modals & overflow tables */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f9fafb;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
