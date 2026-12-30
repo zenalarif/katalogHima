@@ -7,10 +7,10 @@
     <title>Portal Pengurus — HiPort HIMATRONIKA-AI</title>
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Google Fonts: Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons via CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Konfigurasi Tailwind & Custom CSS -->
@@ -25,8 +25,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between py-3.5 gap-3">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-full bg-[#FFF4EF] border-2 border-[#F45D22]/25 flex items-center justify-center shrink-0">
-                        <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="w-11 h-11 rounded-full bg-[#FFF4EF] border-2 border-[#F45D22]/25 flex items-center justify-center shrink-0 overflow-hidden">
+                        <img id="brand-logo-img" src="assets/logo-hima.png" alt="Logo HIMATRONIKA-AI" class="hidden w-full h-full object-cover">
+                        <svg id="brand-logo-fallback" class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <circle cx="20" cy="20" r="15" stroke="#1E1E1E" stroke-width="2" stroke-dasharray="3 2" />
                             <path d="M20 7V11M20 29V33M7 20H11M29 20H33M10.8 10.8L13.6 13.6M26.4 26.4L29.2 29.2M29.2 10.8L26.4 13.6M13.6 26.4L10.8 29.2" stroke="#F45D22" stroke-width="2.2" stroke-linecap="round" />
                             <circle cx="20" cy="20" r="7.5" fill="#F45D22" />

@@ -621,7 +621,7 @@ function handleAdminSaveItem_(data) {
     let imageUrl = String(data.image || '');
     if (imageUrl.startsWith('data:image/')) {
       const folder = getOrCreateSubFolder_(getOrCreateRootFolder_(), 'Inventaris_Foto');
-      imageUrl = saveDataUrlToDrive_(imageUrl, 'Item_' + (editId || code) + '.jpg', folder);
+      imageUrl = saveDataUrlToDrive_(imageUrl, 'Item_' + (editId || code) + '_' + Date.now() + '.jpg', folder);
     }
 
     if (editId) {

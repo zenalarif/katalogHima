@@ -77,13 +77,9 @@ async function refreshCatalogData() {
 
         const syncBadge = document.getElementById('sync-status-badge');
         if (syncBadge) {
-            if (window.HiPortAPI.isConfigured()) {
-                syncBadge.textContent = 'Terhubung Google Drive & Sheets';
-                syncBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full';
-            } else {
-                syncBadge.textContent = 'Mode Demo Lokal • Siap Dihubungkan ke Drive & Sheets';
-                syncBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full';
-            }
+            syncBadge.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Portal Logistik Resmi • HIMATRONIKA-AI`;
+            syncBadge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full';
+            lucide.createIcons({ root: syncBadge });
         }
     } catch (err) {
         showToast('Gagal memuat katalog: ' + err.message, 'error');
@@ -795,6 +791,7 @@ async function handleSubmitReturnAfter(e) {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    applyBrandLogo();
     syncDanaUI();
     updateUserNavUI();
     refreshCatalogData();

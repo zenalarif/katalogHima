@@ -301,6 +301,23 @@ function resolveItemImage(item) {
     return createEquipmentIllustration((item && idMap[item.id]) || 'ht');
 }
 
+function applyBrandLogo() {
+    const img = document.getElementById('brand-logo-img');
+    const fallback = document.getElementById('brand-logo-fallback');
+    if (!img) return;
+
+    const rawUrl = (window.HIPORT_CONFIG && window.HIPORT_CONFIG.LOGO_URL) || 'assets/logo-hima.png';
+    img.onerror = function () {
+        img.classList.add('hidden');
+        if (fallback) fallback.classList.remove('hidden');
+    };
+    img.onload = function () {
+        img.classList.remove('hidden');
+        if (fallback) fallback.classList.add('hidden');
+    };
+    img.src = resolveImageDisplayUrl(rawUrl);
+}
+
 function escapeHtml(str) {
     return String(str || '')
         .replace(/&/g, '&amp;')

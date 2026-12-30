@@ -573,6 +573,11 @@ async function handleSaveAdminItem(e) {
     const pricePerDay = parseInt(document.getElementById('item-price').value, 10) || 0;
     const finePerDay = parseInt(document.getElementById('item-fine').value, 10) || 0;
 
+    const submitBtn = document.getElementById('btn-submit-item');
+    const origBtnHtml = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Menyimpan...</span>';
+
     try {
         await runProtectedAction('adminSaveItem', {
             editId,
@@ -588,6 +593,10 @@ async function handleSaveAdminItem(e) {
         showToast(editId ? `Barang "${name}" berhasil diperbarui!` : `Barang "${name}" berhasil ditambahkan!`);
     } catch (err) {
         showToast(err.message, 'error');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+        lucide.createIcons({ root: submitBtn });
     }
 }
 
@@ -696,6 +705,7 @@ async function confirmResetData() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+    applyBrandLogo();
     const token = getAdminToken();
     if (token && window.HiPortAPI.isConfigured()) {
         showDashboardView();
